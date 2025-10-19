@@ -23,6 +23,21 @@ namespace backend_01.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("CategoryModelCustomerModel", b =>
+                {
+                    b.Property<int>("likedByid")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("preferredCategoriesId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("likedByid", "preferredCategoriesId");
+
+                    b.HasIndex("preferredCategoriesId");
+
+                    b.ToTable("CategoryModelCustomerModel");
+                });
+
             modelBuilder.Entity("backend_01.Core.Category.Model.CategoryModel", b =>
                 {
                     b.Property<int>("Id")
@@ -46,6 +61,40 @@ namespace backend_01.Migrations
                     b.HasIndex("CreatedById");
 
                     b.ToTable("Category");
+                });
+
+            modelBuilder.Entity("backend_01.Core.Customer.Model.CustomerModel", b =>
+                {
+                    b.Property<int>("id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("id"));
+
+                    b.Property<string>("Address")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AuthOId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("PhoneNo")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ProfilePicture")
+                        .HasColumnType("text");
+
+                    b.HasKey("id");
+
+                    b.ToTable("Customer");
                 });
 
             modelBuilder.Entity("backend_01.Core.Menu.Model.MenuModel", b =>
@@ -119,6 +168,21 @@ namespace backend_01.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Staffs");
+                });
+
+            modelBuilder.Entity("CategoryModelCustomerModel", b =>
+                {
+                    b.HasOne("backend_01.Core.Customer.Model.CustomerModel", null)
+                        .WithMany()
+                        .HasForeignKey("likedByid")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("backend_01.Core.Category.Model.CategoryModel", null)
+                        .WithMany()
+                        .HasForeignKey("preferredCategoriesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("backend_01.Core.Category.Model.CategoryModel", b =>

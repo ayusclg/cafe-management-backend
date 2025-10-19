@@ -1,3 +1,4 @@
+using backend_01.Core.Customer.Model;
 using backend_01.Core.Menu.Model;
 using backend_01.Core.User.Model;
 
@@ -10,6 +11,9 @@ namespace backend_01.Core.Category.Model{
         
         public ICollection<MenuModel>? MenuList { get; set; }
         public int CreatedById { get; set; }
-        public StaffModel? CreatedBy{ get; set; }
+        public StaffModel? CreatedBy { get; set; }
+        
+        public ICollection<CustomerModel>? likedBy{ get; set; }
+
     }
 }
